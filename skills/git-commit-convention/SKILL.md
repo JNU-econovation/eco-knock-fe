@@ -34,7 +34,7 @@ If the user asked to redo or re-split a recent commit, also run `git show --stat
 
 Build commit boundaries first, then stage to match them.
 
-- Split README updates into their own `📝 Docs:` commit. Feature commits do not touch `README.md`.
+- Split README updates into their own `📝 Docs: README 갱신` commit. Feature commits do not touch `README.md`.
 - Split visual-only CSS changes (`💄 Style:`) from behavior changes (`✨ Feat:` / `🐛 Fix:`).
 - Split behavior-preserving restructuring (`♻️ Refactor:`) from behavior changes.
 - Split deploy configuration (`vercel.json`, `🚀 Deploy:`) and tooling/config (`🔧 Chore:`) from app code.
@@ -46,12 +46,13 @@ Keep commits feature-sized rather than line-sized: one page, one API integration
 
 ## Commit Style
 
-- Subject format: `<gitmoji> <Type>: <Subject>` — e.g. `🐛 Fix: Remove Vercel API proxy`.
+- **Commit messages must be written in Korean.** This is mandatory. Older history has English subjects; do not follow them.
+- Subject format: `<gitmoji> <Type>: <한국어 제목>` — e.g. `🐛 Fix: 세션 만료 시 오류 모달 없이 로그인으로 이동`.
 - Use the literal emoji character, not `:shortcode:`.
-- `<Type>` is capitalized (`Feat`, `Fix`, `Style`, ...). See the reference table.
-- `<Subject>` is English, imperative, starts with a capital letter, no trailing period, about 72 characters or less.
-- Be concrete about the visible unit of change: `Integrate groups API`, `Add groups loading state`, not `Update code`.
-- A body is optional. When the change needs explanation, add a short body after a blank line; Korean or English both appear in history.
+- `<Type>` stays English and capitalized (`Feat`, `Fix`, `Style`, ...). See the reference table.
+- `<한국어 제목>` is a short Korean noun-phrase summary without a trailing period, e.g. `그룹 API 연동`, `그룹 목록 로딩 상태 추가`. Code identifiers, file names, and proper nouns (`README`, `Vercel`, `SSO`) stay as-is.
+- Be concrete about the visible unit of change; avoid vague subjects like `수정` or `코드 변경`.
+- A body is optional. When the change needs explanation, add a short Korean body after a blank line.
 
 ## Pull Requests
 
