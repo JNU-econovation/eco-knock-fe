@@ -115,7 +115,7 @@ export const isInitialPlaceholderUrl = (url) => (
   url?.startsWith('https://api.dicebear.com/10.x/initials/svg?') ?? false
 );
 
-const loadImageSize = (url) => new Promise((resolve) => {
+export const loadImageSize = (url) => new Promise((resolve) => {
   const image = new Image();
 
   image.onload = () => resolve({
