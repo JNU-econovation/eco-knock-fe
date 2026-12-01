@@ -149,7 +149,7 @@ Protect asynchronous actions whose duplicate execution can cause side effects, i
 - On protected-request 401 responses, share one token reissue request, retry each original request at most once, and avoid refresh recursion for public auth endpoints.
 - Use backend `message` values for 4XX errors. Use `알 수 없는 오류가 발생했습니다.` for 5XX, network failures, or missing messages.
 - While an error modal is open, share its pending promise for concurrent errors with the same backend `errorCode` or HTTP fallback code. Do not merge network errors that have no stable code.
-- When unauthorized handling requires navigation, await dismissal of the error modal before replacing the route with the login page.
+- When token reissue fails or a retried request still returns 401, treat it as an expired session rather than an error: replace the route with the login page without showing the error modal.
 - For GET 403 responses, await the deduplicated error modal and then replace the route with the home page. Keep mutation 403 responses on the current page unless the product contract explicitly says otherwise.
 
 ## Structure Interactive Lists
