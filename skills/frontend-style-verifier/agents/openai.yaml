@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Style Verifier"
+  short_description: "Review src diffs against frontend architecture rules"
+  default_prompt: "Review the handed-off src diff read-only against the frontend feature architecture rules and report findings with the compliance checklist."

@@ -19,7 +19,6 @@ export const plainApiClient = axios.create({
 
 let clientHandlers = null;
 let refreshPromise = null;
-let unauthorizedFlowPromise = null;
 let forbiddenFlowPromise = null;
 const pendingErrorModalPromises = new Map();
 
@@ -77,17 +76,9 @@ const showRequestError = (error) => {
   return pendingErrorModalPromises.get(errorKey);
 };
 
-const handleUnauthorized = (error) => {
-  if (!unauthorizedFlowPromise) {
-    unauthorizedFlowPromise = (async () => {
-      await showRequestError(error);
-      clientHandlers?.onUnauthorized();
-    })().finally(() => {
-      unauthorizedFlowPromise = null;
-    });
-  }
-
-  return unauthorizedFlowPromise;
+// 인증 만료는 오류가 아니라 "다시 로그인 필요" 상태이므로 모달 없이 로그인 화면으로 보낸다.
+const handleUnauthorized = () => {
+  clientHandlers?.onUnauthorized();
 };
 
 const handleForbidden = (error) => {
@@ -135,14 +126,14 @@ apiClient.interceptors.response.use(
       try {
         await refreshAccessToken();
         return apiClient(requestConfig);
-      } catch (refreshError) {
-        await handleUnauthorized(refreshError);
+      } catch {
+        handleUnauthorized();
         return Promise.reject(error);
       }
     }
 
     if (canRefresh) {
-      await handleUnauthorized(error);
+      handleUnauthorized();
       return Promise.reject(error);
     }
 
