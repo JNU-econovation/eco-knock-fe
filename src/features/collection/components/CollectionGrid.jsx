@@ -15,7 +15,7 @@ import CollectionItem from './CollectionItem';
 import CollectionResetModal from './CollectionResetModal';
 import './CollectionGrid.css';
 
-const CollectionGrid = () => {
+const CollectionGrid = ({ canUploadLogo }) => {
   const {
     items,
     gridLayout,
@@ -141,6 +141,7 @@ const CollectionGrid = () => {
 
       {isAddModalOpen && (
         <CollectionAddModal
+          canUploadLogo={canUploadLogo}
           onAdd={confirmAddItem}
           onCancel={cancelAddItem}
         />
